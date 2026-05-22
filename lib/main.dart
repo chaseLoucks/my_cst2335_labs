@@ -50,40 +50,18 @@ class MyHomePage extends StatefulWidget {
   // always marked "final".
 
   final String title;
-
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  double _counter = 0;
   double myFontSize = 30.0;
   late TextStyle _myFontStyle = TextStyle(fontSize: myFontSize);
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
 
   TextStyle _setNewValue(double newSize){
     _myFontStyle = TextStyle(fontSize: newSize);
     return _myFontStyle;
   }
-
-
-  void setNewValue(double value) {
-    setState(() {
-      _counter = value;
-      Slider(value:_counter, max:100.0, onChanged: setNewValue, min:0.0 );
-    });
-  }
-
 
   @override
   Widget build(BuildContext context) {
@@ -126,32 +104,13 @@ class _MyHomePageState extends State<MyHomePage> {
             Text('You have pushed the button this many times:',
                 style:_myFontStyle),
             Text(
-              '$_counter',
+              '',
               style: _myFontStyle,
             ),
 
             SizedBox(height: 20),
-
-            Slider(
-              value: myFontSize,
-              min: 10,
-              max: 60,
-              divisions: 100,
-              label: myFontSize.round().toString(),
-              onChanged: (newValue) {
-                setState(() {
-                  myFontSize = newValue;
-                  _myFontStyle = TextStyle(fontSize: myFontSize);
-                });
-              },
-            ),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
       ),
     );
 
