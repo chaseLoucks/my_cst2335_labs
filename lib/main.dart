@@ -55,6 +55,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+
   double myFontSize = 30.0;
   late TextStyle _myFontStyle = TextStyle(fontSize: myFontSize);
 
@@ -63,20 +64,15 @@ class _MyHomePageState extends State<MyHomePage> {
     return _myFontStyle;
   }
 
+
+  //Note to Self: this is where stuff gets added
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
+    final TextEditingController passwordController = TextEditingController(); // this is what google recommended
+    String source = 'https://www.flaticon.com/free-icon/question-mark_5726470';
 
     return Scaffold(
       appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
@@ -95,20 +91,44 @@ class _MyHomePageState extends State<MyHomePage> {
           // center the children vertically; the main axis here is the vertical
           // axis because Columns are vertical (the cross axis would be
           // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
+
           children: [
-            Text('You have pushed the button this many times:',
-                style:_myFontStyle),
-            Text(
-              '',
-              style: _myFontStyle,
+            SizedBox(height: 200),
+            TextField(
+              decoration: InputDecoration(
+                labelText: 'Login',
+
+              ),
+            ),
+            TextField(
+              controller: passwordController,
+              obscureText: true,
+              decoration: InputDecoration(
+                  labelText: 'Password',
+
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                String password = passwordController.text;
+                print(password);
+                if (password == 'ASDF'){
+                  source = 'https://www.flaticon.com/free-icon/idea_566461?term=light+bulb&page=1&position=23&origin=search&related_id=566461';
+                } else {
+                  source = 'https://www.flaticon.com/free-icon/stop_3477145?term=stop+sign&page=1&position=4&origin=search&related_id=3477145';
+                }
+              },
+              child: Text("Login"),
             ),
 
-            SizedBox(height: 20),
+            Image.network(
+              source,
+              width: 300,
+              height: 300,
+            )
+
+
+
           ],
         ),
       ),
