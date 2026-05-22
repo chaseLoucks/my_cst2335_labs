@@ -64,12 +64,14 @@ class _MyHomePageState extends State<MyHomePage> {
     return _myFontStyle;
   }
 
+  String label = 'Three QuestionMarks';
+  String source = 'https://cdn-icons-png.flaticon.com/512/5726/5726470.png';
 
   //Note to Self: this is where stuff gets added
   @override
   Widget build(BuildContext context) {
     final TextEditingController passwordController = TextEditingController(); // this is what google recommended
-    String source = 'https://cdn-icons-png.flaticon.com/512/5726/5726470.png';
+
 
     return Scaffold(
       appBar: AppBar(
@@ -114,17 +116,23 @@ class _MyHomePageState extends State<MyHomePage> {
               onPressed: () {
                 String password = passwordController.text;
                 print(password);
-                if (password == 'ASDF'){
-                  source = 'https://cdn-icons-png.flaticon.com/512/566/566461.png';
-                } else {
-                  source = 'https://cdn-icons-png.flaticon.com/512/3477/3477145.png';
-                }
+
+                setState(() {
+                  if (password == 'ASDF') {
+                    source = 'https://cdn-icons-png.flaticon.com/512/566/566461.png';
+                    label = 'Lightbulb';
+                  } else {
+                    source = 'https://cdn-icons-png.flaticon.com/512/3477/3477145.png';
+                    label = 'Stopsign';
+                  }
+                });
               },
-              child: Text("Login"),
+              child: Text('Login'),
             ),
 
             Image.network(
               source,
+              semanticLabel: label,
               width: 300,
               height: 300,
             )
