@@ -1,4 +1,4 @@
-import 'dart:ui';
+//import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
@@ -69,7 +69,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     final TextEditingController passwordController = TextEditingController(); // this is what google recommended
-    String source = 'https://www.flaticon.com/free-icon/question-mark_5726470';
+    String source = 'https://cdn-icons-png.flaticon.com/512/5726/5726470.png';
 
     return Scaffold(
       appBar: AppBar(
@@ -97,25 +97,27 @@ class _MyHomePageState extends State<MyHomePage> {
             TextField(
               decoration: InputDecoration(
                 labelText: 'Login',
-
+                border: OutlineInputBorder(),
               ),
             ),
+
             TextField(
               controller: passwordController,
               obscureText: true,
               decoration: InputDecoration(
-                  labelText: 'Password',
-
+                labelText: 'Password',
+                border: OutlineInputBorder(),
               ),
             ),
+
             ElevatedButton(
               onPressed: () {
                 String password = passwordController.text;
                 print(password);
                 if (password == 'ASDF'){
-                  source = 'https://www.flaticon.com/free-icon/idea_566461?term=light+bulb&page=1&position=23&origin=search&related_id=566461';
+                  source = 'https://cdn-icons-png.flaticon.com/512/566/566461.png';
                 } else {
-                  source = 'https://www.flaticon.com/free-icon/stop_3477145?term=stop+sign&page=1&position=4&origin=search&related_id=3477145';
+                  source = 'https://cdn-icons-png.flaticon.com/512/3477/3477145.png';
                 }
               },
               child: Text("Login"),
