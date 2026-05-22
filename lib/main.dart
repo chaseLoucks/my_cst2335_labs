@@ -1,4 +1,4 @@
-//import 'dart:ui';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
@@ -65,7 +65,7 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   String label = 'Three QuestionMarks';
-  String source = 'https://cdn-icons-png.flaticon.com/512/5726/5726470.png';
+  String source = 'images/question-mark.png';
 
   //Note to Self: this is where stuff gets added
   @override
@@ -96,41 +96,53 @@ class _MyHomePageState extends State<MyHomePage> {
 
           children: [
             SizedBox(height: 200),
-            TextField(
-              decoration: InputDecoration(
-                labelText: 'Login',
-                border: OutlineInputBorder(),
-              ),
+
+            Padding(
+                padding: const EdgeInsets.all(16.0), // google helped
+              child:  TextField(
+                decoration: InputDecoration(
+                  labelText: 'Login',
+                  border: OutlineInputBorder(),
+
+                ),
+              )
             ),
 
-            TextField(
-              controller: passwordController,
-              obscureText: true,
-              decoration: InputDecoration(
-                labelText: 'Password',
-                border: OutlineInputBorder(),
-              ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: TextField(
+                    controller: passwordController,
+                    obscureText: true,
+                    decoration: InputDecoration(
+                      labelText: 'Password',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
             ),
 
-            ElevatedButton(
-              onPressed: () {
-                String password = passwordController.text;
-                print(password);
 
-                setState(() {
-                  if (password == 'ASDF') {
-                    source = 'https://cdn-icons-png.flaticon.com/512/566/566461.png';
-                    label = 'Lightbulb';
-                  } else {
-                    source = 'https://cdn-icons-png.flaticon.com/512/3477/3477145.png';
-                    label = 'Stopsign';
-                  }
-                });
-              },
-              child: Text('Login'),
+            Padding(
+              padding: const EdgeInsets.all(16.0), // google helped
+              child:  ElevatedButton(
+                  onPressed: () {
+                    String password = passwordController.text;
+                    print(password);
+
+                    setState(() {
+                      if (password == 'ASDF') {
+                        source = 'images/idea.png';
+                        label = 'Lightbulb';
+                      } else {
+                        source = 'images/stop.png';
+                        label = 'Stopsign';
+                      }
+                    });
+                  },
+                  child: Text('Login'),
+                )
             ),
 
-            Image.network(
+            Image.asset(
               source,
               semanticLabel: label,
               width: 300,
