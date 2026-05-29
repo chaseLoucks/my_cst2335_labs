@@ -268,6 +268,42 @@ class _MyHomePageState extends State<MyHomePage> {
             const SizedBox(height: 40),
           ],
           ),
+
+      ),
+      bottomNavigationBar: NavigationBar(
+        backgroundColor: Colors.white,
+        indicatorColor: Colors.black,
+        selectedIndex: 2, // index of the active icon
+        onDestinationSelected: (int index) {
+          // handle navigation here
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home, color: Colors.white),
+            label: '',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.search_outlined),
+            selectedIcon: Icon(Icons.search, color: Colors.white),
+            label: '',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_border),
+            selectedIcon: Icon(Icons.favorite, color: Colors.white),
+            label: '',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.chat_bubble_outline),
+            selectedIcon: Icon(Icons.chat_bubble, color: Colors.white),
+            label: '',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person, color: Colors.white),
+            label: '',
+          ),
+        ],
       ),
     );
   }
