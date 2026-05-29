@@ -1,4 +1,4 @@
-import 'dart:ui';
+//import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
@@ -54,11 +54,22 @@ class _MyHomePageState extends State<MyHomePage> {
                 Card(
                   child: Column(
                     children: [
-                      Image.asset(
-                        'images/sushi1.jpg',
-                        semanticLabel: "Sushi on a table",
-                        scale: 30,
-                      ),
+                      Stack( children: [
+                        Image.asset(
+                          'images/sushi.jpg',
+                          semanticLabel: "Sushi on a table",
+                          scale: 30,
+                        ),
+                        const Positioned(
+                          top: 8,
+                          right: 8,
+                          child: Icon(
+                              Icons.favorite_border,
+                              color: Colors.white,
+                              size: 28,
+                          )
+                        )
+                      ]),
                       Text("Sushi on a table")
                     ],
                   ),
@@ -66,45 +77,23 @@ class _MyHomePageState extends State<MyHomePage> {
                 Card(
                   child: Column(
                     children: [
-                      Image.asset(
-                        'images/sushi1.jpg',
-                        semanticLabel: "Sushi on a table",
-                        scale: 30,
-                      ),
-                      Text("Sushi on a table")
-                    ],
-                  ),
-                ),
-              ],
-            ),
-
-            //spacer betwenn cards
-            const SizedBox(height: 40),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Card(
-                  child: Column(
-                    children: [
-                      Image.asset(
-                        'images/sushi1.jpg',
-                        semanticLabel: "Sushi on a table",
-                        scale: 30,
-                      ),
-                      Text("Sushi on a table")
-                    ],
-                  ),
-                ),
-                Card(
-                  child: Column(
-                    children: [
-                      Image.asset(
-                        'images/sushi1.jpg',
-                        semanticLabel: "Sushi on a table",
-                        scale: 30,
-                      ),
-                      Text("Sushi on a table")
+                      Stack( children: [
+                        Image.asset(
+                          'images/Nuggets.jpg',
+                          semanticLabel: "Nuggets",
+                          scale: 30,
+                        ),
+                        const Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Icon(
+                              Icons.favorite_border,
+                              color: Colors.white,
+                              size: 28,
+                            )
+                        )
+                      ]),
+                      Text("Nuggets")
                     ],
                   ),
                 ),
@@ -120,24 +109,46 @@ class _MyHomePageState extends State<MyHomePage> {
                 Card(
                   child: Column(
                     children: [
-                      Image.asset(
-                        'images/sushi1.jpg',
-                        semanticLabel: "Sushi on a table",
-                        scale: 30,
-                      ),
-                      Text("Sushi on a table")
+                      Stack( children: [
+                        Image.asset(
+                          'images/Ribs.jpg',
+                          semanticLabel: "Ribs",
+                          scale: 12,
+                        ),
+                        const Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Icon(
+                              Icons.favorite_border,
+                              color: Colors.white,
+                              size: 28,
+                            )
+                        )
+                      ]),
+                      Text("Ribs")
                     ],
                   ),
                 ),
                 Card(
                   child: Column(
                     children: [
-                      Image.asset(
-                        'images/sushi1.jpg',
-                        semanticLabel: "Sushi on a table",
-                        scale: 30,
-                      ),
-                      Text("Sushi on a table")
+                      Stack( children: [
+                        Image.asset(
+                          'images/Burger.jpg',
+                          semanticLabel: "Burger",
+                          scale: 20,
+                        ),
+                        const Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Icon(
+                              Icons.favorite_border,
+                              color: Colors.white,
+                              size: 28,
+                            )
+                        )
+                      ]),
+                      Text("Burger")
                     ],
                   ),
                 ),
@@ -153,11 +164,77 @@ class _MyHomePageState extends State<MyHomePage> {
                 Card(
                   child: Column(
                     children: [
-                      Image.asset(
-                        'images/sushi1.jpg',
-                        semanticLabel: "Sushi on a table",
-                        scale: 30,
-                      ),
+                      Stack( children: [
+                        Image.asset(
+                          'images/pizza.jpg',
+                          semanticLabel: "Pizza",
+                          scale: 30,
+                        ),
+                        const Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Icon(
+                              Icons.favorite_border,
+                              color: Colors.white,
+                              size: 28,
+                            )
+                        )
+                      ]),
+                      Text("Pizza")
+                    ],
+                  ),
+                ),
+                Card(
+                  child: Column(
+                    children: [
+                      Stack( children: [
+                        Image.asset(
+                          'images/Icecream.jpg',
+                          semanticLabel: "Ice-cream",
+                          scale: 20,
+                        ),
+                        const Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Icon(
+                              Icons.favorite_border,
+                              color: Colors.white,
+                              size: 28,
+                            )
+                        )
+                      ]),
+                      Text("Icecream")
+                    ],
+                  ),
+                ),
+              ],
+            ),
+
+            //spacer betwenn cards
+            const SizedBox(height: 40),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Card(
+                  child: Column(
+                    children: [
+                      Stack( children: [
+                        Image.asset(
+                          'images/sushi.jpg',
+                          semanticLabel: "Sushi on a table",
+                          scale: 30,
+                        ),
+                        const Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Icon(
+                              Icons.favorite_border,
+                              color: Colors.white,
+                              size: 28,
+                            )
+                        )
+                      ]),
                       Text("Sushi on a table")
                     ],
                   ),
@@ -165,11 +242,22 @@ class _MyHomePageState extends State<MyHomePage> {
                 Card(
                   child: Column(
                     children: [
-                      Image.asset(
-                        'images/sushi1.jpg',
-                        semanticLabel: "Sushi on a table",
-                        scale: 30,
-                      ),
+                      Stack( children: [
+                        Image.asset(
+                          'images/sushi.jpg',
+                          semanticLabel: "Sushi on a table",
+                          scale: 30,
+                        ),
+                        const Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Icon(
+                              Icons.favorite_border,
+                              color: Colors.white,
+                              size: 28,
+                            )
+                        )
+                      ]),
                       Text("Sushi on a table")
                     ],
                   ),

@@ -63,7 +63,12 @@ flutter:
   #   - images/a_dot_ham.jpeg
 
   assets:
-     - Images/sushi1.jpg
+     - Images/sushi.jpg
+     - Images/Nuggets.jpg
+     - Images/Ribs.jpg
+     - Images/pizza.jpg
+     - Images/Burger.jpg
+     - Images/Icecream.jpg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
