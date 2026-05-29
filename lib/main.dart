@@ -60,7 +60,7 @@ class _MyHomePageState extends State<MyHomePage> {
                           child: Column(
                             children: [
                               Image.asset(
-
+                                images/sushi1.jpg
                               ),
                               Text("hi")
                             ]
