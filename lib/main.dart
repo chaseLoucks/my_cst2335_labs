@@ -56,8 +56,16 @@ class _MyHomePageState extends State<MyHomePage> {
                     Row(
                       mainAxisAlignment: .spaceBetween,
                       children: [
-                        Text("Hello"),
-                        Text("hi")
+                        Card(
+                          child: Column(
+                            children: [
+                              Image.asset(
+
+                              ),
+                              Text("hi")
+                            ]
+                          ),
+                        )
                     ],)
                   ],
               )
