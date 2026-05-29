@@ -36,82 +36,150 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
-          mainAxisAlignment: .center,
-            children: [
-              const SizedBox(height: 20),
+          children: [
+            const SizedBox(height: 20),
 
-              Text(
-                "Favorite Recipies",
-                style: TextStyle(color: Colors.black, fontSize: 40),
-              ),
-
-              const SizedBox(height: 20),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Card(
-                    child: Column(
-                      children: [
-                        Image.asset(
-                          'images/sushi1.jpg',
-                          semanticLabel: "Sushi on a table",
-                          scale: 30,
-                        ),
-                        Text("Sushi on a table")
-                      ],
-                    ),
-                  ),
-                  Card(
-                    child: Column(
-                      children: [
-                        Image.asset(
-                          'images/sushi1.jpg',
-                          semanticLabel: "Sushi on a table",
-                          scale: 30,
-                        ),
-                        Text("Sushi on a table")
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 20),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Card(
-                    child: Column(
-                      children: [
-                        Image.asset(
-                          'images/sushi1.jpg',
-                          semanticLabel: "Sushi on a table",
-                          scale: 30,
-                        ),
-                        Text("Sushi on a table")
-                      ],
-                    ),
-                  ),
-                  Card(
-                    child: Column(
-                      children: [
-                        Image.asset(
-                          'images/sushi1.jpg',
-                          semanticLabel: "Sushi on a table",
-                          scale: 30,
-                        ),
-                        Text("Sushi on a table")
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 40),
-            ],
+            // The title on the page
+            Text(
+              "Favorite Recipies",
+              style: TextStyle(color: Colors.black, fontSize: 40),
             ),
+
+            //spacing between title and cards
+            const SizedBox(height: 20),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Card(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'images/sushi1.jpg',
+                        semanticLabel: "Sushi on a table",
+                        scale: 30,
+                      ),
+                      Text("Sushi on a table")
+                    ],
+                  ),
+                ),
+                Card(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'images/sushi1.jpg',
+                        semanticLabel: "Sushi on a table",
+                        scale: 30,
+                      ),
+                      Text("Sushi on a table")
+                    ],
+                  ),
+                ),
+              ],
+            ),
+
+            //spacer betwenn cards
+            const SizedBox(height: 40),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Card(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'images/sushi1.jpg',
+                        semanticLabel: "Sushi on a table",
+                        scale: 30,
+                      ),
+                      Text("Sushi on a table")
+                    ],
+                  ),
+                ),
+                Card(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'images/sushi1.jpg',
+                        semanticLabel: "Sushi on a table",
+                        scale: 30,
+                      ),
+                      Text("Sushi on a table")
+                    ],
+                  ),
+                ),
+              ],
+            ),
+
+            //spacer betwenn cards
+            const SizedBox(height: 40),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Card(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'images/sushi1.jpg',
+                        semanticLabel: "Sushi on a table",
+                        scale: 30,
+                      ),
+                      Text("Sushi on a table")
+                    ],
+                  ),
+                ),
+                Card(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'images/sushi1.jpg',
+                        semanticLabel: "Sushi on a table",
+                        scale: 30,
+                      ),
+                      Text("Sushi on a table")
+                    ],
+                  ),
+                ),
+              ],
+            ),
+
+            //spacer betwenn cards
+            const SizedBox(height: 40),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Card(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'images/sushi1.jpg',
+                        semanticLabel: "Sushi on a table",
+                        scale: 30,
+                      ),
+                      Text("Sushi on a table")
+                    ],
+                  ),
+                ),
+                Card(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'images/sushi1.jpg',
+                        semanticLabel: "Sushi on a table",
+                        scale: 30,
+                      ),
+                      Text("Sushi on a table")
+                    ],
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 40),
+          ],
+          ),
       ),
     );
   }
