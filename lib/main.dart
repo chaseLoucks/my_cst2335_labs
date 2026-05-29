@@ -34,47 +34,84 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child:
-        Row(children: [
-          Spacer(flex:1 ),
-          Expanded(flex: 5,
-            child:
-              Column(
-                mainAxisAlignment: .start,
-                crossAxisAlignment: .start,
-                  children: [
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: .center,
+            children: [
+              const SizedBox(height: 20),
 
+              Text(
+                "Favorite Recipies",
+                style: TextStyle(color: Colors.black, fontSize: 40),
+              ),
 
-                    Column(
+              const SizedBox(height: 20),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Card(
+                    child: Column(
                       children: [
-                        Text("Favorite Recipies", style: TextStyle(
-                            color: Colors.black, fontSize: 40.0), ),
+                        Image.asset(
+                          'images/sushi1.jpg',
+                          semanticLabel: "Sushi on a table",
+                          scale: 30,
+                        ),
+                        Text("Sushi on a table")
                       ],
                     ),
-
-                    Row(
-                      mainAxisAlignment: .spaceBetween,
+                  ),
+                  Card(
+                    child: Column(
                       children: [
-                        Card(
-                          child: Column(
-                            children: [
-                              Image.asset(
-                                'images/sushi1.jpg',
-                                semanticLabel: "Sushi on a table",
-                                scale: 30,
-                              ),
-                              Text("hi")
-                            ]
-                          ),
-                        )
-                    ],)
-                  ],
-              )
-          )
-        ]
-          
-        ),
+                        Image.asset(
+                          'images/sushi1.jpg',
+                          semanticLabel: "Sushi on a table",
+                          scale: 30,
+                        ),
+                        Text("Sushi on a table")
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 20),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Card(
+                    child: Column(
+                      children: [
+                        Image.asset(
+                          'images/sushi1.jpg',
+                          semanticLabel: "Sushi on a table",
+                          scale: 30,
+                        ),
+                        Text("Sushi on a table")
+                      ],
+                    ),
+                  ),
+                  Card(
+                    child: Column(
+                      children: [
+                        Image.asset(
+                          'images/sushi1.jpg',
+                          semanticLabel: "Sushi on a table",
+                          scale: 30,
+                        ),
+                        Text("Sushi on a table")
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 40),
+            ],
+            ),
       ),
     );
   }
