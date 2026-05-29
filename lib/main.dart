@@ -289,7 +289,7 @@ class _MyHomePageState extends State<MyHomePage> {
             label: '',
           ),
           NavigationDestination(
-            icon: Icon(Icons.favorite_border),
+            icon: Icon(Icons.favorite),
             selectedIcon: Icon(Icons.favorite, color: Colors.white),
             label: '',
           ),
