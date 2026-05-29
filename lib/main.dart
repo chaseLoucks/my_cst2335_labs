@@ -62,6 +62,7 @@ class _MyHomePageState extends State<MyHomePage> {
                               Image.asset(
                                 'images/sushi1.jpg',
                                 semanticLabel: "Sushi on a table",
+                                scale: 30,
                               ),
                               Text("hi")
                             ]
