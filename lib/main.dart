@@ -60,7 +60,8 @@ class _MyHomePageState extends State<MyHomePage> {
                           child: Column(
                             children: [
                               Image.asset(
-                                images/sushi1.jpg
+                                'images/sushi1.jpg',
+                                semanticLabel: "Sushi on a table",
                               ),
                               Text("hi")
                             ]
