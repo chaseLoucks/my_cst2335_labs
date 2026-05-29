@@ -54,7 +54,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     ),
 
                     Row(
-                      mainAxisAlignment: .spaceBetweenn
+                      mainAxisAlignment: .spaceBetween,
                       children: [
                         Text("Hello"),
                         Text("hi")
