@@ -108,7 +108,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
             // Password field
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(16.0),
               child: TextField(
                 controller: passwordController,
                 obscureText: true,
@@ -124,7 +124,6 @@ class _MyHomePageState extends State<MyHomePage> {
               padding: const EdgeInsets.all(16.0),
               child: ElevatedButton(
                 onPressed: () async {
-                  // FIX: moved setState inside after dialog logic
                   if (passwordController.text == 'asdf') {
                     setState(() {
                       source = 'images/idea.png';
@@ -136,7 +135,7 @@ class _MyHomePageState extends State<MyHomePage> {
                       label = 'Stopsign';
                     });
                   }
-
+                  //pop up
                   showDialog(
                     context: context,
                     builder: (context) => AlertDialog(
@@ -145,6 +144,7 @@ class _MyHomePageState extends State<MyHomePage> {
                         'Would you like to save your username and password for next time?',
                       ),
                       actions: [
+                        // Yes button
                         TextButton(
                           onPressed: () {
                             _saveCredentials(
@@ -158,6 +158,7 @@ class _MyHomePageState extends State<MyHomePage> {
                           },
                           child: const Text('Yes'),
                         ),
+                        //no button
                         TextButton(
                           onPressed: () {
                             _clearCredentials();
@@ -180,7 +181,7 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
             ),
 
-            // Image display
+            // Image display using the vaiables source (file path), and label (somatics)
             Image.asset(
               source,
               semanticLabel: label,
