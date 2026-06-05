@@ -30,7 +30,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-
   // Controllers for username + password fields
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
@@ -85,13 +84,11 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-
       body: Center(
         child: Column(
           children: [
@@ -113,7 +110,7 @@ class _MyHomePageState extends State<MyHomePage> {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: TextField(
-                controller: passwordController,   // FIX: use the real controller
+                controller: passwordController,
                 obscureText: true,
                 decoration: const InputDecoration(
                   labelText: 'Password',
@@ -127,43 +124,48 @@ class _MyHomePageState extends State<MyHomePage> {
               padding: const EdgeInsets.all(16.0),
               child: ElevatedButton(
                 onPressed: () async {
+                  // FIX: moved setState inside after dialog logic
+                  if (passwordController.text == 'asdf') {
+                    setState(() {
+                      source = 'images/idea.png';
+                      label = 'Lightbulb';
+                    });
+                  } else {
+                    setState(() {
+                      source = 'images/stop.png';
+                      label = 'Stopsign';
+                    });
+                  }
 
                   showDialog(
                     context: context,
                     builder: (context) => AlertDialog(
                       title: const Text('Save login info?'),
                       content: const Text(
-                          'Would you like to save your username and password for next time?'),
+                        'Would you like to save your username and password for next time?',
+                      ),
                       actions: [
                         TextButton(
                           onPressed: () {
-                            // FIX: save actual typed values
                             _saveCredentials(
                               usernameController.text,
                               passwordController.text,
                             );
-
                             Navigator.pop(context);
-
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(content: Text('Credentials saved')),
                             );
                           },
                           child: const Text('Yes'),
                         ),
-
                         TextButton(
                           onPressed: () {
                             _clearCredentials();
-
-                            // Clear text fields visually
                             setState(() {
                               usernameController.clear();
                               passwordController.clear();
                             });
-
                             Navigator.pop(context);
-
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(content: Text('Credentials cleared')),
                             );
