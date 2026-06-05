@@ -1,6 +1,5 @@
-//import 'dart:ui';
-
 import 'package:flutter/material.dart';
+import 'package:encrypted_shared_preferences/encrypted_shared_preferences.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,28 +8,12 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
@@ -40,26 +23,59 @@ class MyApp extends StatelessWidget {
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
   final String title;
+
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
 class _MyHomePageState extends State<MyHomePage> {
 
+  // Controllers for username + password fields
+  final TextEditingController usernameController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  // Encrypted storage instance
+  final EncryptedSharedPreferences encryptedPrefs = EncryptedSharedPreferences();
+
+  // Save both username + password
+  Future<void> _saveCredentials(String username, String password) async {
+    await encryptedPrefs.setString('username', username);
+    await encryptedPrefs.setString('password', password);
+  }
+
+  // Clear all saved values
+  Future<void> _clearCredentials() async {
+    await encryptedPrefs.clear();
+  }
+
+  // Load saved values and place them back into the text fields
+  Future<void> _loadCredentials() async {
+    String? username = await encryptedPrefs.getString('username');
+    String? password = await encryptedPrefs.getString('password');
+
+    if (username != null && password != null) {
+      setState(() {
+        usernameController.text = username;
+        passwordController.text = password;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Previous login loaded')),
+      );
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCredentials(); // Load saved login on startup
+  }
+
   double myFontSize = 30.0;
   late TextStyle _myFontStyle = TextStyle(fontSize: myFontSize);
 
-  TextStyle _setNewValue(double newSize){
+  TextStyle _setNewValue(double newSize) {
     _myFontStyle = TextStyle(fontSize: newSize);
     return _myFontStyle;
   }
@@ -67,94 +83,111 @@ class _MyHomePageState extends State<MyHomePage> {
   String label = 'Three QuestionMarks';
   String source = 'images/question-mark.png';
 
-  //Note to Self: this is where stuff gets added
   @override
   Widget build(BuildContext context) {
-    final TextEditingController passwordController = TextEditingController(); // this is what google recommended
-
 
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
+
       body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
         child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-
           children: [
-            SizedBox(height: 200),
+            const SizedBox(height: 200),
 
+            // Username field
             Padding(
-                padding: const EdgeInsets.all(16.0), // google helped
-              child:  TextField(
-                decoration: InputDecoration(
+              padding: const EdgeInsets.all(16.0),
+              child: TextField(
+                controller: usernameController,
+                decoration: const InputDecoration(
                   labelText: 'Login',
                   border: OutlineInputBorder(),
-
                 ),
-              )
+              ),
             ),
 
+            // Password field
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: TextField(
-                    controller: passwordController,
-                    obscureText: true,
-                    decoration: InputDecoration(
-                      labelText: 'Password',
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
+                controller: passwordController,   // FIX: use the real controller
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: 'Password',
+                  border: OutlineInputBorder(),
+                ),
+              ),
             ),
 
-
+            // Login button with AlertDialog
             Padding(
-              padding: const EdgeInsets.all(16.0), // google helped
-              child:  ElevatedButton(
-                  onPressed: () {
-                    String password = passwordController.text;
-                    print(password);
+              padding: const EdgeInsets.all(16.0),
+              child: ElevatedButton(
+                onPressed: () async {
 
-                    setState(() {
-                      if (password == 'ASDF') {
-                        source = 'images/idea.png';
-                        label = 'Lightbulb';
-                      } else {
-                        source = 'images/stop.png';
-                        label = 'Stopsign';
-                      }
-                    });
-                  },
-                  child: Text('Login'),
-                )
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('Save login info?'),
+                      content: const Text(
+                          'Would you like to save your username and password for next time?'),
+                      actions: [
+                        TextButton(
+                          onPressed: () {
+                            // FIX: save actual typed values
+                            _saveCredentials(
+                              usernameController.text,
+                              passwordController.text,
+                            );
+
+                            Navigator.pop(context);
+
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Credentials saved')),
+                            );
+                          },
+                          child: const Text('Yes'),
+                        ),
+
+                        TextButton(
+                          onPressed: () {
+                            _clearCredentials();
+
+                            // Clear text fields visually
+                            setState(() {
+                              usernameController.clear();
+                              passwordController.clear();
+                            });
+
+                            Navigator.pop(context);
+
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Credentials cleared')),
+                            );
+                          },
+                          child: const Text('No'),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                child: const Text('Login'),
+              ),
             ),
 
+            // Image display
             Image.asset(
               source,
               semanticLabel: label,
               width: 300,
               height: 300,
-            )
-
-
-
+            ),
           ],
         ),
       ),
     );
-
   }
 }
