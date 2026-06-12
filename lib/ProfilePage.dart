@@ -1,4 +1,7 @@
 import 'package:url_launcher/url_launcher.dart';
+import 'package:my_flutter_labs/ProfilePage.dart';
+import 'package:encrypted_shared_preferences/encrypted_shared_preferences.dart';
+import 'package:flutter/material.dart';
 
 // Repository class for saving/loading profile data securely
 class UserRepository {
