@@ -135,6 +135,8 @@ class _MyHomePageState extends State<MyHomePage> {
                       label = 'Stopsign';
                     });
                   }
+
+
                   //pop up
                   showDialog(
                     context: context,
@@ -144,6 +146,7 @@ class _MyHomePageState extends State<MyHomePage> {
                         'Would you like to save your username and password for next time?',
                       ),
                       actions: [
+
                         // Yes button
                         TextButton(
                           onPressed: () {
@@ -158,6 +161,8 @@ class _MyHomePageState extends State<MyHomePage> {
                           },
                           child: const Text('Yes'),
                         ),
+
+
                         //no button
                         TextButton(
                           onPressed: () {
@@ -173,6 +178,12 @@ class _MyHomePageState extends State<MyHomePage> {
                           },
                           child: const Text('No'),
                         ),
+
+
+
+
+
+
                       ],
                     ),
                   );
@@ -180,7 +191,6 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: const Text('Login'),
               ),
             ),
-
             // Image display using the vaiables source (file path), and label (somatics)
             Image.asset(
               source,
