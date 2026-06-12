@@ -129,13 +129,24 @@ class _MyHomePageState extends State<MyHomePage> {
                       source = 'images/idea.png';
                       label = 'Lightbulb';
                     });
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Welcome Back ${usernameController.text}!')),
+                    );
+
+                    // Navigate to ProfilePage after successful login
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ProfilePage(loginName: usernameController.text),
+                      ),
+                    );
                   } else {
                     setState(() {
                       source = 'images/stop.png';
                       label = 'Stopsign';
                     });
                   }
-
 
                   //pop up
                   showDialog(
