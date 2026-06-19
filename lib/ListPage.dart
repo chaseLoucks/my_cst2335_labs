@@ -30,6 +30,7 @@ class _ListPageState extends State<ListPage> {
     qtyController.clear();
   }
 
+  // pop up
   void deleteItem(int index) {
     showDialog(
       context: context,
@@ -63,70 +64,73 @@ class _ListPageState extends State<ListPage> {
       appBar: AppBar(
         title: const Text("Shopping List"),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            // INPUT ROW
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: itemController,
-                    decoration: const InputDecoration(
-                      labelText: "Item",
-                      border: OutlineInputBorder(),
+        body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: itemController,
+                      decoration: const InputDecoration(
+                        labelText: "Item",
+                        border: OutlineInputBorder(),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                SizedBox(
-                  width: 80,
-                  child: TextField(
-                    controller: qtyController,
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: "Qty",
-                      border: OutlineInputBorder(),
+                  const SizedBox(width: 10),
+                  SizedBox(
+                    width: 80,
+                    child: TextField(
+                      controller: qtyController,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(
+                        labelText: "Qty",
+                        border: OutlineInputBorder(),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                ElevatedButton(
-                  onPressed: addItem,
-                  child: const Text("Add"),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 20),
-
-            // LIST OR EMPTY TEXT
-            Expanded(
-              child: items.isEmpty
-                  ? const Center(
-                child: Text(
-                  "There are no items in the list",
-                  style: TextStyle(fontSize: 18),
-                ),
-              )
-                  : ListView.builder(
-                itemCount: items.length,
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onLongPress: () => deleteItem(index),
-                    child: ListTile(
-                      leading: Text("${index + 1}."),
-                      title: Text(items[index]["name"]),
-                      trailing: Text("x${items[index]["qty"]}"),
-                    ),
-                  );
-                },
+                  const SizedBox(width: 10),
+                  ElevatedButton(
+                    onPressed: addItem,
+                    child: const Text("Add"),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
-      ),
+
+              const SizedBox(height: 20),
+
+              Expanded(
+                child: items.isEmpty
+                    ? const Center(
+                  child: Text(
+                    "There are no items in the list",
+                    style: TextStyle(fontSize: 18),
+                  ),
+                )
+                    : ListView.builder(
+                  itemCount: items.length,
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onLongPress: () => deleteItem(index),
+                      child: ListTile(
+                        leading: Text("${index + 1}."),
+                        title: Text(items[index]["name"]),
+                        trailing: Text("x${items[index]["qty"]}"),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        )
     );
   }
 }
