@@ -4,7 +4,6 @@ import 'package:floor/floor.dart';
 class Item {
   @primaryKey
   final int? id;
-
   final String name;
   final String qty;
 
