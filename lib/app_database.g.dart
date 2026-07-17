@@ -122,6 +122,15 @@ class _$ItemDao extends ItemDao {
                   'id': item.id,
                   'name': item.name,
                   'qty': item.qty
+                }),
+        _itemDeletionAdapter = DeletionAdapter(
+            database,
+            'Item',
+            ['id'],
+            (Item item) => <String, Object?>{
+                  'id': item.id,
+                  'name': item.name,
+                  'qty': item.qty
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -131,6 +140,8 @@ class _$ItemDao extends ItemDao {
   final QueryAdapter _queryAdapter;
 
   final InsertionAdapter<Item> _itemInsertionAdapter;
+
+  final DeletionAdapter<Item> _itemDeletionAdapter;
 
   @override
   Future<List<Item>> getAllItems() async {
@@ -142,13 +153,12 @@ class _$ItemDao extends ItemDao {
   }
 
   @override
-  Future<void> deleteItem(int id) async {
-    await _queryAdapter
-        .queryNoReturn('DELETE FROM Item WHERE id = ?1', arguments: [id]);
+  Future<void> insertItem(Item item) async {
+    await _itemInsertionAdapter.insert(item, OnConflictStrategy.abort);
   }
 
   @override
-  Future<void> insertItem(Item item) async {
-    await _itemInsertionAdapter.insert(item, OnConflictStrategy.abort);
+  Future<void> deleteItem(Item item) async {
+    await _itemDeletionAdapter.delete(item);
   }
 }
