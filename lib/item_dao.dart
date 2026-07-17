@@ -9,6 +9,6 @@ abstract class ItemDao {
   @insert
   Future<void> insertItem(Item item);
 
-  @Query('DELETE FROM Item WHERE id = :id')
-  Future<void> deleteItem(int id);
+  @delete
+  Future<void> deleteItem(Item item);
 }
