@@ -1,6 +1,8 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
+import 'package:encrypted_shared_preferences/encrypted_shared_preferences.dart';
+import 'ProfilePage.dart';
+import 'ListPage.dart';
+
 
 void main() {
   runApp(const MyApp());
@@ -9,28 +11,12 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Flutter Demo Chase Loucks',
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
@@ -40,15 +26,6 @@ class MyApp extends StatelessWidget {
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
   final String title;
 
   @override
@@ -56,104 +33,197 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  double _counter = 0;
+  // Controllers for username + password fields
+  final TextEditingController usernameController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  // Encrypted storage instance
+  final EncryptedSharedPreferences encryptedPrefs = EncryptedSharedPreferences();
+
+  // Save both username + password
+  Future<void> _saveCredentials(String username, String password) async {
+    await encryptedPrefs.setString('username', username);
+    await encryptedPrefs.setString('password', password);
+  }
+
+  // Clear all saved values
+  Future<void> _clearCredentials() async {
+    await encryptedPrefs.clear();
+  }
+
+  // Load saved values and place them back into the text fields
+  Future<void> _loadCredentials() async {
+    String? username = await encryptedPrefs.getString('username');
+    String? password = await encryptedPrefs.getString('password');
+
+    if (username != null && password != null) {
+      setState(() {
+        usernameController.text = username;
+        passwordController.text = password;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Previous login loaded')),
+      );
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCredentials(); // Load saved login on startup
+  }
+
   double myFontSize = 30.0;
   late TextStyle _myFontStyle = TextStyle(fontSize: myFontSize);
 
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
-
-  TextStyle _setNewValue(double newSize){
+  TextStyle _setNewValue(double newSize) {
     _myFontStyle = TextStyle(fontSize: newSize);
     return _myFontStyle;
   }
 
-
-  void setNewValue(double value) {
-    setState(() {
-      _counter = value;
-      Slider(value:_counter, max:100.0, onChanged: setNewValue, min:0.0 );
-    });
-  }
-
+  String label = 'Three QuestionMarks';
+  String source = 'images/question-mark.png';
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-
     return Scaffold(
       appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
       body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
         child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
           children: [
-            Text('You have pushed the button this many times:',
-                style:_myFontStyle),
-            Text(
-              '$_counter',
-              style: _myFontStyle,
+            const SizedBox(height: 200),
+
+            // Username field
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: TextField(
+                controller: usernameController,
+                decoration: const InputDecoration(
+                  labelText: 'Login',
+                  border: OutlineInputBorder(),
+                ),
+              ),
             ),
 
-            SizedBox(height: 20),
+            // Password field
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: TextField(
+                controller: passwordController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: 'Password',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ),
 
-            Slider(
-              value: myFontSize,
-              min: 10,
-              max: 60,
-              divisions: 100,
-              label: myFontSize.round().toString(),
-              onChanged: (newValue) {
-                setState(() {
-                  myFontSize = newValue;
-                  _myFontStyle = TextStyle(fontSize: myFontSize);
-                });
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ListPage()),
+                );
               },
+              child: const Text("Go to Shopping List"),
+            ),
+
+            // Login button with AlertDialog
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: ElevatedButton(
+                onPressed: () async {
+                  if (passwordController.text == 'asdf') {
+                    setState(() {
+                      source = 'images/idea.png';
+                      label = 'Lightbulb';
+                    });
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Welcome Back ${usernameController.text}!')),
+                    );
+
+                    // Navigate to ProfilePage after successful login
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ProfilePage(loginName: usernameController.text),
+                      ),
+                    );
+                  } else {
+                    setState(() {
+                      source = 'images/stop.png';
+                      label = 'Stopsign';
+                    });
+                  }
+
+
+                  //pop up
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('Save login info?'),
+                      content: const Text(
+                        'Would you like to save your username and password for next time?',
+                      ),
+                      actions: [
+
+                        // Yes button
+                        TextButton(
+                          onPressed: () {
+                            _saveCredentials(
+                              usernameController.text,
+                              passwordController.text,
+                            );
+                            Navigator.pop(context);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Credentials saved')),
+                            );
+                          },
+                          child: const Text('Yes'),
+                        ),
+
+
+                        //no button
+                        TextButton(
+                          onPressed: () {
+                            _clearCredentials();
+                            setState(() {
+                              usernameController.clear();
+                              passwordController.clear();
+                            });
+                            Navigator.pop(context);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Credentials cleared')),
+                            );
+                          },
+                          child: const Text('No'),
+                        ),
+
+
+
+
+                      ],
+                    ),
+                  );
+                },
+                child: const Text('Login'),
+              ),
+            ),
+            // Image display using the vaiables source (file path), and label (somatics)
+            Image.asset(
+              source,
+              semanticLabel: label,
+              width: 300,
+              height: 300,
             ),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
     );
-
   }
 }
