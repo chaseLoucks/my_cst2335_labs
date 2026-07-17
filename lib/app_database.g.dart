@@ -157,6 +157,7 @@ class _$ItemDao extends ItemDao {
     await _itemInsertionAdapter.insert(item, OnConflictStrategy.abort);
   }
 
+
   @override
   Future<void> deleteItem(Item item) async {
     await _itemDeletionAdapter.delete(item);
