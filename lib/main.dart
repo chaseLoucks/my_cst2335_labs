@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:encrypted_shared_preferences/encrypted_shared_preferences.dart';
 import 'ProfilePage.dart';
+import 'ListPage.dart';
+
 
 void main() {
   runApp(const MyApp());
@@ -120,6 +122,16 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
             ),
 
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ListPage()),
+                );
+              },
+              child: const Text("Go to Shopping List"),
+            ),
+
             // Login button with AlertDialog
             Padding(
               padding: const EdgeInsets.all(16.0),
@@ -148,6 +160,7 @@ class _MyHomePageState extends State<MyHomePage> {
                       label = 'Stopsign';
                     });
                   }
+
 
                   //pop up
                   showDialog(
@@ -190,8 +203,6 @@ class _MyHomePageState extends State<MyHomePage> {
                           },
                           child: const Text('No'),
                         ),
-
-
 
 
 
