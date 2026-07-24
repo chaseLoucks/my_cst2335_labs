@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-
-// NEW IMPORTS
 import 'item.dart';
 import 'item_dao.dart';
 import 'app_database.dart';
@@ -16,11 +14,11 @@ class _ListPageState extends State<ListPage> {
   final TextEditingController itemController = TextEditingController();
   final TextEditingController qtyController = TextEditingController();
 
-  List<Map<String, dynamic>> items = [];
-
-  // NEW DB FIELDS
+  List<Item> items = [];
   late AppDatabase database;
   late ItemDao itemDao;
+
+  Item? selectedItem;
 
   @override
   void initState() {
@@ -31,78 +29,89 @@ class _ListPageState extends State<ListPage> {
   Future<void> _initDb() async {
     database = await $FloorAppDatabase.databaseBuilder('shopping.db').build();
     itemDao = database.itemDao;
-
-    List<Item> dbItems = await itemDao.getAllItems();
-
-    setState(() {
-      items = dbItems
-          .map((i) => {"id": i.id, "name": i.name, "qty": i.qty})
-          .toList();
-    });
+    items = await itemDao.getAllItems();
+    setState(() {});
   }
 
   void addItem() async {
     String name = itemController.text.trim();
     String qty = qtyController.text.trim();
-
     if (name.isEmpty || qty.isEmpty) return;
 
-    // INSERT INTO DB
     await itemDao.insertItem(Item(name: name, qty: qty));
-
-    // RELOAD DB
-    List<Item> dbItems = await itemDao.getAllItems();
-
-    setState(() {
-      items = dbItems
-          .map((i) => {"id": i.id, "name": i.name, "qty": i.qty})
-          .toList();
-    });
-
+    items = await itemDao.getAllItems();
+    setState(() {});
     itemController.clear();
     qtyController.clear();
   }
 
-  void deleteItem(int index) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text("Delete Item"),
-        content: const Text("Do you want to delete this item?"),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            child: const Text("No"),
+  Future<void> deleteSelectedItem() async {
+    if (selectedItem == null) return;
+    await itemDao.deleteItem(selectedItem!);
+    items = await itemDao.getAllItems();
+    selectedItem = null;
+    setState(() {});
+  }
+
+  void closeDetails() {
+    selectedItem = null;
+    setState(() {});
+  }
+
+  Widget buildDetails(Item item) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      color: Colors.grey.shade200,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("Name: ${item.name}", style: const TextStyle(fontSize: 20)),
+          Text("Quantity: ${item.qty}", style: const TextStyle(fontSize: 20)),
+          Text("ID: ${item.id}", style: const TextStyle(fontSize: 20)),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: deleteSelectedItem,
+            child: const Text("Delete"),
           ),
-          TextButton(
-            onPressed: () async {
-              int id = items[index]["id"];
-
-              // DELETE FROM DB
-              await itemDao.deleteItem(id);
-
-              // RELOAD DB
-              List<Item> dbItems = await itemDao.getAllItems();
-
-              setState(() {
-                items = dbItems
-                    .map((i) => {"id": i.id, "name": i.name, "qty": i.qty})
-                    .toList();
-              });
-
-              Navigator.pop(context);
-            },
-            child: const Text("Yes"),
+          ElevatedButton(
+            onPressed: closeDetails,
+            child: const Text("Close"),
           ),
         ],
       ),
     );
   }
 
+  Widget buildList() {
+    return items.isEmpty
+        ? const Center(
+      child: Text(
+        "There are no items in the list",
+        style: TextStyle(fontSize: 18),
+      ),
+    )
+        : ListView.builder(
+      itemCount: items.length,
+      itemBuilder: (context, index) {
+        return GestureDetector(
+          onTap: () {
+            selectedItem = items[index];
+            setState(() {});
+          },
+          child: ListTile(
+            leading: Text("${index + 1}."),
+            title: Text(items[index].name),
+            trailing: Text("x${items[index].qty}"),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isWide = MediaQuery.of(context).size.width >= 600;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text("Shopping List"),
@@ -110,12 +119,8 @@ class _ListPageState extends State<ListPage> {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
                   child: TextField(
@@ -145,30 +150,22 @@ class _ListPageState extends State<ListPage> {
                 ),
               ],
             ),
-
             const SizedBox(height: 20),
-
             Expanded(
-              child: items.isEmpty
-                  ? const Center(
-                child: Text(
-                  "There are no items in the list",
-                  style: TextStyle(fontSize: 18),
-                ),
+              child: isWide
+                  ? Row(
+                children: [
+                  Expanded(child: buildList()),
+                  Expanded(
+                    child: selectedItem == null
+                        ? Container()
+                        : buildDetails(selectedItem!),
+                  ),
+                ],
               )
-                  : ListView.builder(
-                itemCount: items.length,
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onLongPress: () => deleteItem(index),
-                    child: ListTile(
-                      leading: Text("${index + 1}."),
-                      title: Text(items[index]["name"]),
-                      trailing: Text("x${items[index]["qty"]}"),
-                    ),
-                  );
-                },
-              ),
+                  : selectedItem == null
+                  ? buildList()
+                  : buildDetails(selectedItem!),
             ),
           ],
         ),
